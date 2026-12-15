@@ -1,0 +1,79 @@
+{
+  "policy": {
+    "use": "scene_seeds_and_language_diversity_only",
+    "forbiddenUses": [
+      "policy_ground_truth",
+      "answer_gold_labels",
+      "verbatim_hidden_tests"
+    ],
+    "adoptedAt": "2026-12-04"
+  },
+  "sources": [
+    {
+      "id": "Aerdax/reply-agent-humanize-test",
+      "url": "https://huggingface.co/datasets/Aerdax/reply-agent-humanize-test",
+      "revision": "5b2f11d",
+      "license": "CC-BY-4.0",
+      "plannedUse": "Chinese ecommerce user wording, emotion, and multi-turn rhythm seeds",
+      "transformation": "Select ecommerce customer utterances; remove identifiers; map scenes to ServiceCheck taxonomy; never copy generated agent replies as gold answers"
+    },
+    {
+      "id": "albertkingdom/custom-service-ticket-zh-tw",
+      "url": "https://huggingface.co/datasets/albertkingdom/custom-service-ticket-zh-tw",
+      "revision": "f34ed05",
+      "license": "CC-BY-4.0",
+      "plannedUse": "Intent taxonomy and structured-field coverage reference",
+      "transformation": "Map Traditional Chinese ticket intents to the simplified-Chinese ecommerce taxonomy; manually review ambiguous boundaries"
+    },
+    {
+      "id": "DianJin/DianJin-CSC-Data",
+      "url": "https://huggingface.co/datasets/DianJin/DianJin-CSC-Data",
+      "revision": "fc4694c",
+      "license": "MIT",
+      "plannedUse": "Customer-service behavior labels such as identity verification, restatement, clarification, and emotion management",
+      "transformation": "Use strategy labels as behavior vocabulary only; exclude financial-domain policy and answers from ecommerce evaluation"
+    },
+    {
+      "id": "stateset/customer-support-multiturn-v1",
+      "url": "https://huggingface.co/datasets/stateset/customer-support-multiturn-v1",
+      "revision": "main accessed 2026-12-14; content-sha256 59ccd50525dbdb1a077494bf23c8a76b27111c4df8bf7b78f80608375dff1570",
+      "license": "Apache-2.0",
+      "plannedUse": "Synthetic policy-branch, persona and progressive-disclosure structure seeds",
+      "transformation": "Re-author Chinese ecommerce cases from ServiceCheck policy truth; never copy the source retailer policy, expected resolution or dialogue"
+    },
+    {
+      "id": "stindardlogic/customer-service-sft-50k",
+      "url": "https://huggingface.co/datasets/stindardlogic/customer-service-sft-50k",
+      "revision": "04f5954",
+      "license": "Apache-2.0",
+      "plannedUse": "Synthetic issue taxonomy and authority-transparency wording seeds",
+      "transformation": "Use only ecommerce issue categories such as wrong item, late delivery, policy explanation and price matching; re-author all Chinese content"
+    },
+    {
+      "id": "kapibala-ai/kapibala-sales-dialogues",
+      "url": "https://huggingface.co/datasets/kapibala-ai/kapibala-sales-dialogues",
+      "revision": "c94eb4f",
+      "license": "CC-BY-4.0",
+      "plannedUse": "Chinese multi-turn emotion, patience and pressure rhythm seeds",
+      "transformation": "Use dialogue-shape observations only; exclude sales strategy labels and source replies from customer-service gold answers"
+    }
+  ],
+  "rejectedSources": [
+    {
+      "id": "hzqaq6/intent-dataset",
+      "reason": "Dataset page did not declare a license on 2026-12-14; no records imported"
+    },
+    {
+      "id": "arpieb/consumer-electronics-support",
+      "reason": "The page header says MIT while the card body says CC BY 4.0; license conflict requires owner clarification before import"
+    },
+    {
+      "id": "ai-training-datasets/ecommerce.json",
+      "reason": "The card simultaneously describes MIT reuse and a separate non-commercial/free tier; licensing terms are ambiguous"
+    },
+    {
+      "id": "nwchang/sea-ecommerce-customer-support-sample",
+      "reason": "License is delegated to a separate sample license and was not reviewed in this iteration"
+    }
+  ]
+}

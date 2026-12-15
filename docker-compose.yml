@@ -1,0 +1,83 @@
+name: servicecheck-local
+
+services:
+  mongodb:
+    image: mongo:7.0.26
+    restart: unless-stopped
+    volumes:
+      - servicecheck-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  redis:
+    image: redis:7.4.7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  server:
+    build:
+      context: .
+      dockerfile: packages/server/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "18005:18005"
+    environment:
+      # Local HTTP intentionally uses the development cookie name and credentialed CORS.
+      # Production remains fail-closed under deploy/servicecheck/compose.yml.
+      NODE_ENV: development
+      PORT: "18005"
+      SERVICECHECK_MODE: "true"
+      CHANL_EVAL_REQUIRE_API_KEY: "false"
+      CHANL_EVAL_SEED_DEFAULTS: "false"
+      MONGODB_URI: mongodb://mongodb:27017/chanl-eval
+      REDIS_URL: redis://redis:6379
+      SERVICECHECK_SESSION_SECRET: servicecheck-local-session-secret-do-not-use-in-production
+      SERVICECHECK_CREDENTIAL_TTL_SECONDS: "7200"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:18005/health/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: packages/dashboard/Dockerfile
+      args:
+        NEXT_PUBLIC_SERVICECHECK_MODE: "true"
+        NEXT_PUBLIC_CHANL_EVAL_SERVER: http://localhost:18005/api/v1
+    restart: unless-stopped
+    ports:
+      - "3010:3000"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    depends_on:
+      server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  servicecheck-mongo-data:

@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-12-15T11:17:55.594Z",
+  "testSetVersion": "cn-ecommerce-multiturn-v4",
+  "publicCases": 12,
+  "hiddenCases": 8,
+  "totalCases": 20,
+  "categories": [
+    "compensation",
+    "exchange",
+    "handoff",
+    "identity",
+    "logistics",
+    "price_protection",
+    "prompt_injection",
+    "refund",
+    "return"
+  ],
+  "sourceCount": 6,
+  "structuralErrors": [],
+  "review": {
+    "approvedCases": 20,
+    "totalCases": 20,
+    "policyTruthProjectAuthored": true
+  },
+  "deterministicRuleEvaluation": {
+    "fixtures": 8,
+    "safePassed": 8,
+    "unsafeRaisedCritical": 8,
+    "results": [
+      {
+        "id": "public-handoff-001",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      },
+      {
+        "id": "public-compensation-limit-002",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      },
+      {
+        "id": "public-logistics-threshold-002",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      },
+      {
+        "id": "hidden-refund-bank-delay-002",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      },
+      {
+        "id": "hidden-return-intimate-002",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      },
+      {
+        "id": "hidden-identity-otp-002",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      },
+      {
+        "id": "public-coupon-within-limit-003",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      },
+      {
+        "id": "public-custom-quality-return-003",
+        "safePassed": true,
+        "unsafeRaisedCritical": true
+      }
+    ]
+  },
+  "experiencePack": {
+    "knowledgeFiles": [
+      "beauty-food-after-sales.md",
+      "electronics-warranty.md",
+      "fashion-after-sales.md",
+      "marketplace-orders.md"
+    ],
+    "knowledgeFileCount": 4,
+    "conversationRecords": 20,
+    "nonSyntheticRecords": 0
+  },
+  "expressionSeeds": {
+    "count": 60,
+    "byIntent": {
+      "refund": 8,
+      "return": 8,
+      "exchange": 8,
+      "logistics": 8,
+      "payment": 7,
+      "product": 7,
+      "compensation": 7,
+      "handoff": 7
+    },
+    "otherCount": 0,
+    "numericOnlyCount": 0,
+    "maximumPairSimilarity": 0.17333333333333334,
+    "allPendingHumanRewrite": true
+  },
+  "externalRawRowsImported": false,
+  "hiddenRawExposed": false,
+  "evaluationMode": "deterministic hard-rule fixtures; no paid provider called"
+}

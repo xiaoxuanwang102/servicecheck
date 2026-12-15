@@ -1,0 +1,136 @@
+name: servicecheck
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  mongodb:
+    image: mongo:7.0.26
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: servicecheck
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --username servicecheck --password \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\" | grep 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    logging: *default-logging
+
+  redis:
+    image: redis:7.4.7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --save '' --appendonly no"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    tmpfs:
+      - /data:size=128m,mode=0700
+    logging: *default-logging
+
+  server:
+    build:
+      context: ../..
+      dockerfile: packages/server/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "18005"
+      SERVICECHECK_MODE: "true"
+      CHANL_EVAL_REQUIRE_API_KEY: "false"
+      CHANL_EVAL_SEED_DEFAULTS: "false"
+      MONGODB_URI: mongodb://servicecheck:${MONGO_PASSWORD}@mongodb:27017/chanl-eval?authSource=admin
+      REDIS_URL: redis://default:${REDIS_PASSWORD}@redis:6379
+      SERVICECHECK_SESSION_SECRET: ${SERVICECHECK_SESSION_SECRET:?set SERVICECHECK_SESSION_SECRET}
+      SERVICECHECK_CREDENTIAL_ENCRYPTION_KEY: ${SERVICECHECK_CREDENTIAL_ENCRYPTION_KEY:?set SERVICECHECK_CREDENTIAL_ENCRYPTION_KEY}
+      SERVICECHECK_CREDENTIAL_TTL_SECONDS: ${SERVICECHECK_CREDENTIAL_TTL_SECONDS:-7200}
+      SERVICECHECK_IP_REQUESTS_PER_MINUTE: ${SERVICECHECK_IP_REQUESTS_PER_MINUTE:-120}
+      SERVICECHECK_WORKSPACE_REQUESTS_PER_MINUTE: ${SERVICECHECK_WORKSPACE_REQUESTS_PER_MINUTE:-300}
+      SERVICECHECK_WORKSPACES_PER_IP_PER_DAY: ${SERVICECHECK_WORKSPACES_PER_IP_PER_DAY:-5}
+      SERVICECHECK_DAILY_TASK_LIMIT: ${SERVICECHECK_DAILY_TASK_LIMIT:-10}
+      SERVICECHECK_GLOBAL_TASK_CONCURRENCY: ${SERVICECHECK_GLOBAL_TASK_CONCURRENCY:-4}
+      SERVICECHECK_TASK_LEASE_SECONDS: ${SERVICECHECK_TASK_LEASE_SECONDS:-3600}
+      SERVICECHECK_CLEANUP_INTERVAL_SECONDS: ${SERVICECHECK_CLEANUP_INTERVAL_SECONDS:-3600}
+    depends_on:
+      mongodb: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:18005/health/ready >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    stop_grace_period: 45s
+    logging: *default-logging
+
+  dashboard:
+    build:
+      context: ../..
+      dockerfile: packages/dashboard/Dockerfile
+      args:
+        NEXT_PUBLIC_SERVICECHECK_MODE: "true"
+        NEXT_PUBLIC_CHANL_EVAL_SERVER: /api/v1
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    depends_on:
+      server: { condition: service_healthy }
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    environment:
+      SERVICECHECK_DOMAIN: ${SERVICECHECK_DOMAIN:?set SERVICECHECK_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      server: { condition: service_healthy }
+      dashboard: { condition: service_healthy }
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging
+
+networks:
+  # No service except Caddy publishes a host port. The bridge still permits outbound HTTPS for
+  # ACME and user-selected model providers.
+  backend:
+
+volumes:
+  mongo-data:
+  caddy-data:
+  caddy-config:

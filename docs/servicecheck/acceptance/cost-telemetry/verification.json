@@ -1,0 +1,12 @@
+{
+  "priceCatalogVersion": "servicecheck-usd-2026-12-08-v1",
+  "currency": "USD",
+  "formula": "(input_tokens × input_usd_per_million + output_tokens × output_usd_per_million) / 1,000,000",
+  "unknownModelReturnsZero": false,
+  "roles": ["persona", "customer_service", "judge", "optimizer"],
+  "latency": ["total", "p50", "p95", "sampleCount"],
+  "hiddenCaseContentIncluded": false,
+  "rawOptimizerResponsePersisted": false,
+  "optimizerTelemetrySeparatedFromRegressionCost": true
+}
+

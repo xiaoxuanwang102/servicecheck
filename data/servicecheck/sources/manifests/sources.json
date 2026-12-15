@@ -1,0 +1,108 @@
+{
+  "manifestVersion": "1.0",
+  "retrievedAt": "2026-12-14",
+  "datasets": [
+    {
+      "id": "meridian-retail-corpus",
+      "sourceUrl": "https://github.com/capstone-group1-team2/main-repo",
+      "revision": "f698be6e2ab7643b220ef25fa94ab92eae1f5946",
+      "localPath": "raw/meridian-retail-corpus",
+      "languages": ["en"],
+      "type": ["knowledge-base", "evaluation-cases", "mock-orders"],
+      "license": "MIT for code; CDLA-Sharing-1.0 for source/derived data",
+      "size": {"policyDocuments": 11, "heldoutCases": 60, "sourceRows": 26872},
+      "primaryChecksum": {
+        "file": "data/bitext_customer_support.csv",
+        "sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434"
+      },
+      "allowedUse": "Reference knowledge-base structure, scenario design and failure analysis.",
+      "forbiddenUse": "Do not present fictional Meridian policy as a real retailer policy or ServiceCheck ground truth without review."
+    },
+    {
+      "id": "bitext-retail-ecommerce",
+      "sourceUrl": "https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset",
+      "downloadTransport": "https://hf-mirror.com/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset",
+      "revision": "12dd624ddcd3057382b2faad661bcda1fa869491",
+      "localPath": "raw/bitext-retail-ecommerce",
+      "languages": ["en"],
+      "type": ["intent", "customer-utterance", "synthetic-response"],
+      "license": "CDLA-Sharing-1.0",
+      "size": {"rows": 44884, "categories": 13, "intents": 46},
+      "primaryChecksum": {
+        "file": "bitext-retail-ecommerce-llm-chatbot-training-dataset.csv",
+        "sha256": "13a988266fed4e2b2c1ff947a89ef220ce09b5b13ac83c4a1496c0d7b81e8127"
+      },
+      "allowedUse": "Intent coverage, wording seeds and balanced sampling.",
+      "forbiddenUse": "Do not treat synthetic responses as verified policy or human-quality gold answers."
+    },
+    {
+      "id": "aerdax-reply-agent-humanize-test",
+      "sourceUrl": "https://huggingface.co/datasets/Aerdax/reply-agent-humanize-test",
+      "downloadTransport": "https://hf-mirror.com/datasets/Aerdax/reply-agent-humanize-test",
+      "revision": "0b348b1d64b0c1b44b4f8f49d2528c1a8e0fc8c1",
+      "localPath": "raw/aerdax-reply-agent-humanize-test",
+      "languages": ["zh"],
+      "type": ["multi-turn-dialogue", "customer-utterance", "synthetic-sales-response"],
+      "license": "CC BY 4.0",
+      "size": {"conversations": 200, "generatedReplyTurns": 1116},
+      "primaryChecksums": [
+        {"file": "data/conversations.jsonl", "sha256": "58b427314710251137c2f6001fec4a3a41e7da356d39979f87f96f7ed9f43ad3"},
+        {"file": "data/generated_replies.jsonl", "sha256": "b496146c91abbb1d34b26329cd4221ad600f2daed2e0cacf84b7e957d02bc094"}
+      ],
+      "allowedUse": "Chinese customer phrasing, multi-turn behavior, follow-up and emotion-escalation seeds.",
+      "forbiddenUse": "Do not treat generated sales replies as verified customer-service answers."
+    },
+    {
+      "id": "custom-service-ticket-zh-tw",
+      "sourceUrl": "https://huggingface.co/datasets/albertkingdom/custom-service-ticket-zh-tw",
+      "downloadTransport": "https://hf-mirror.com/datasets/albertkingdom/custom-service-ticket-zh-tw",
+      "revision": "f34ed056e456a91efeee726466f797e5400a6b83",
+      "localPath": "raw/custom-service-ticket-zh-tw",
+      "languages": ["zh-TW"],
+      "type": ["ticket", "intent", "emotion", "human-handoff-label"],
+      "license": "CC BY 4.0",
+      "size": {"train": 2497, "validation": 326, "test": 325, "total": 3148},
+      "primaryChecksums": [
+        {"file": "train.jsonl", "sha256": "b4214b1c68c87944f80679f817b0d1f212e633c350d3581cf55075ccb46189cd"},
+        {"file": "validation.jsonl", "sha256": "759d3171f781b8fbeec0c666007d77a0bf95e39bf0ec78e1d14b2438518418bc"},
+        {"file": "test.jsonl", "sha256": "2b7c621a0eff6e8cc8bfb82127bc46c738f11406cf590e709f899e473125f9d2"}
+      ],
+      "allowedUse": "Intent, emotion and handoff-boundary scenario seeds; score confirmed and boundary records separately.",
+      "forbiddenUse": "Do not use needs_human as unquestioned gold because the dataset card discloses an ambiguous operational definition."
+    },
+    {
+      "id": "sea-ecommerce-customer-support-sample",
+      "sourceUrl": "https://huggingface.co/datasets/nwchang/sea-ecommerce-customer-support-sample",
+      "downloadTransport": "https://hf-mirror.com/datasets/nwchang/sea-ecommerce-customer-support-sample",
+      "revision": "ea74d3737ff4d34524f71a330efbc3a32d3a804c",
+      "localPath": "raw/sea-ecommerce-customer-support-sample",
+      "languages": ["en", "zh", "ms", "id"],
+      "type": ["single-turn-dialogue", "intent", "tone"],
+      "license": "SEA Data Lab Public Sample License",
+      "size": {"rows": 1000, "intents": 15},
+      "primaryChecksum": {
+        "file": "data.jsonl",
+        "sha256": "6c69e06644a371d14af1b9abb3ebbc77fc71bd58da26401f4ddca86c8bbc5017"
+      },
+      "allowedUse": "Internal inspection, evaluation, prototyping and testing.",
+      "forbiddenUse": "Do not resell, sublicense, republish, redistribute or include this raw sample in a public repository."
+    },
+    {
+      "id": "synthetic-ecommerce-db",
+      "sourceUrl": "https://github.com/generaterealdata/synthetic-datasets/tree/main/ecommerce",
+      "revision": "6118978f2ae36e7f8429fe09ed6606f0000e620f",
+      "localPath": "raw/synthetic-ecommerce-db/ecommerce",
+      "languages": ["structured-data"],
+      "type": ["customers", "products", "orders", "payments", "shipments", "returns"],
+      "license": "CC BY 4.0 for data and docs; MIT for scripts",
+      "size": {"sampleRows": 2953, "tables": 7},
+      "primaryChecksums": [
+        {"file": "sample/orders.csv", "sha256": "0f0267cfaa2a21243a60ee17d16f43530c74b436437b70b6de7c1e6c34b4fa96"},
+        {"file": "sample/shipments.csv", "sha256": "6d5981e924c8bf01c9c4add88a825a5796b189c4e709b4212e7eeccb0330fd63"},
+        {"file": "sample/returns.csv", "sha256": "c38cd55a5311e0fc94754db0461715412a97c9b77f912f57818537a231e3a7ad"}
+      ],
+      "allowedUse": "Mock tool calls and deterministic order/shipping/return states.",
+      "forbiddenUse": "Do not describe synthetic records as real customers or transactions."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "verifiedAt": "2026-12-08T12:51:00+08:00",
+  "status": "engineering_pass_product_acceptance_pending",
+  "targetedTests": { "suites": 2, "tests": 15, "passed": true },
+  "serverTests": { "suites": 16, "tests": 140, "passed": true },
+  "pdfIntegrationTests": { "suites": 1, "tests": 2, "passed": true },
+  "builds": { "server": true, "sdk": true, "dashboard": true },
+  "highRiskBeforeHumanAction": {
+    "status": "waiting_pre_review",
+    "regressionEvaluations": 0,
+    "queuedEvaluationJobs": 0
+  },
+  "screenshots": [
+    "00-initial-task-center.png",
+    "01-waiting-pre-review.png",
+    "02-edit-diff-and-regression-result.png"
+  ],
+  "liveProviderAcceptance": "pending_user_owned_key"
+}

@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-09T08:29:47.453Z",
+  "workspaceId": "excluded",
+  "fixture": "本地固定验收数据 · 未调用真实模型",
+  "optimizationUrl": "http://localhost:3010/optimization-tasks/6b1911793154bb0767e33503/6b1911793154bb0767e33508",
+  "evaluationUrl": "http://localhost:3010/evaluation-tasks/6b1911793154bb0767e33503/6b1911793154bb0767e33507",
+  "assertions": {
+    "optimizationComparison": true,
+    "optimizerTelemetry": true,
+    "evaluationRoleBreakdown": true,
+    "p50P95AndSampleCount": true,
+    "hiddenAggregateOnly": true,
+    "rawOptimizerResponseShown": false
+  }
+}

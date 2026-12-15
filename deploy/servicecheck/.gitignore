@@ -1,0 +1,4 @@
+.env.production
+backups/*.archive.gz
+backups/*.sha256
+!backups/.gitkeep

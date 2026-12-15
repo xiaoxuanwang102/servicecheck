@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-08T13:40:00+08:00",
+  "status": "engineering_pass_product_acceptance_pending",
+  "targetedTests": { "suites": 2, "tests": 19, "passed": true },
+  "serverTests": { "suites": 16, "tests": 144, "passed": true },
+  "pdfIntegrationTests": { "suites": 1, "tests": 2, "passed": true },
+  "builds": { "server": true, "sdk": true, "dashboard": true },
+  "gateFailure": {
+    "taskStatus": "target_gate_failed",
+    "fullRegressionEvaluationsCreated": 0,
+    "hiddenCasesExecuted": 0
+  },
+  "gatePass": {
+    "taskStatusAfterGate": "regression_queued",
+    "fullRegressionEvaluationsCreated": 1,
+    "frozenConditionsReused": true
+  },
+  "screenshots": [
+    "01-target-gate-failed.png",
+    "02-target-gate-passed-full-result.png"
+  ],
+  "liveProviderAcceptance": "pending_user_owned_key"
+}

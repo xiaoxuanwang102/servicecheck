@@ -1,0 +1,122 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { BullModule } from '@nestjs/bull';
+import { APP_GUARD } from '@nestjs/core';
+
+// Core packages
+import {
+  PersonaModule,
+  ScenarioModule,
+  ToolFixtureModule,
+  RunSetModule,
+} from '@chanl/scenarios-core';
+import { ExecutionQueueLimitsModule } from './config/execution-queue-limits.module';
+import { SettingsModule } from './settings/settings.module';
+import { SimulationConfigModule } from './settings/simulation-config.module';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { validateEnvironment, CONFIG_DEFAULTS } from './config/env.validation';
+import { ScorecardsModule } from '@chanl/scorecards-core';
+
+// Local modules
+import { HealthModule } from './health/health.module';
+import { ApiKeyModule } from './auth/api-key.module';
+import { ApiKeyGuard } from './auth/api-key.guard';
+import { BootstrapModule } from './bootstrap/bootstrap.module';
+import { PromptsModule } from './prompts/prompts.module';
+import { ChatModule } from './chat/chat.module';
+import { DatasetModule } from './dataset/dataset.module';
+import { GenerationModule } from './generation/generation.module';
+import { WorkspaceModule } from './workspace/workspace.module';
+import { WorkspaceGuard } from './workspace/workspace.guard';
+import { TemporaryCredentialModule } from './temporary-credentials/temporary-credential.module';
+import { BaselineEvaluationModule } from './servicecheck-evaluations/baseline-evaluation.module';
+import { OptimizationModule } from './servicecheck-optimizations/optimization.module';
+import { ServiceCheckGovernanceModule } from './servicecheck-governance/governance.module';
+import { ServiceCheckRateLimitGuard } from './servicecheck-governance/governance.guard';
+import { DatasetCandidateModule } from './servicecheck-datasets/dataset-candidate.module';
+import { UserTestSessionModule } from './servicecheck-user-tests/user-test-session.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      cache: true,
+      validate: validateEnvironment,
+    }),
+    // Infrastructure
+    MongooseModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        uri: config.get<string>('MONGODB_URI') ?? CONFIG_DEFAULTS.MONGODB_URI,
+      }),
+    }),
+    BullModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        redis: parseRedisUrl(
+          config.get<string>('REDIS_URL') ?? CONFIG_DEFAULTS.REDIS_URL,
+        ),
+      }),
+    }),
+
+    ExecutionQueueLimitsModule,
+    // scenarios-core reads operator-configured credentials through this seam rather than querying
+    // the settings collection itself, keeping the dependency direction one-way.
+    SimulationConfigModule,
+
+    // Core packages
+    PersonaModule,
+    ScenarioModule,
+    ToolFixtureModule,
+    ScorecardsModule,
+    RunSetModule,
+
+    // Server modules
+    HealthModule,
+    ApiKeyModule,
+    BootstrapModule,
+    PromptsModule,
+    SettingsModule,
+    ChatModule,
+    DatasetModule,
+    GenerationModule,
+    WorkspaceModule,
+    ServiceCheckGovernanceModule,
+    TemporaryCredentialModule,
+    BaselineEvaluationModule,
+    OptimizationModule,
+    DatasetCandidateModule,
+    UserTestSessionModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ApiKeyGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: WorkspaceGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: ServiceCheckRateLimitGuard,
+    },
+  ],
+})
+export class AppModule {}
+
+/**
+ * Parse a Redis URL into host/port/password config for BullModule.
+ */
+function parseRedisUrl(url: string): { host: string; port: number; password?: string } {
+  try {
+    const parsed = new URL(url);
+    return {
+      host: parsed.hostname || 'localhost',
+      port: parseInt(parsed.port, 10) || 6379,
+      ...(parsed.password ? { password: parsed.password } : {}),
+    };
+  } catch {
+    return { host: 'localhost', port: 6379 };
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.DS_Store
+CLAUDE.md
+.claude/
+
+# Local external datasets. Keep manifests/attribution in Git, not raw records.
+data/servicecheck/sources/raw/

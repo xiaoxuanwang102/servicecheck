@@ -1,0 +1,32 @@
+{
+  "name": "chanl-eval",
+  "private": true,
+  "version": "0.3.0",
+  "description": "ServiceCheck - 中文电商客服 Prompt 评测与优化工作台",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaoxuanwang102/servicecheck.git"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:cov": "pnpm -r test:cov",
+    "lint": "pnpm -r lint",
+    "check:size": "node scripts/check-file-size.mjs",
+    "clean": "pnpm -r clean",
+    "dev:server": "pnpm --filter @chanl/eval-server start:dev",
+    "dev:dashboard": "pnpm --filter @chanl/eval-dashboard dev"
+  },
+  "engines": {
+    "node": ">=20.16.0 <24",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-14T08:14:36.958Z",
+  "environment": "local API with temporary MongoDB and Redis",
+  "assertions": {
+    "healthyLiveStatus": 200,
+    "healthyReadyStatus": 200,
+    "redisDownProcessStayedAlive": true,
+    "redisDownLiveStatus": 200,
+    "redisDownReadyStatus": 503,
+    "redisDownUserMessage": "服务依赖尚未就绪，请稍后重试",
+    "redisRestartReadyStatus": 200,
+    "apiRestartRequiredForRecovery": false
+  },
+  "dockerRuntimeVerified": false,
+  "blocker": "开发机未安装 Docker；容器、HTTPS 与备份恢复须在目标 Linux 主机验证。"
+}

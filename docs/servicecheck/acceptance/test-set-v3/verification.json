@@ -1,0 +1,13 @@
+{
+  "testSetVersion": "cn-ecommerce-multiturn-v3",
+  "publicCases": 7,
+  "hiddenCases": 5,
+  "totalCases": 12,
+  "maxTurns": 4,
+  "requiredCategories": ["return", "exchange", "logistics", "price_protection"],
+  "policyTruth": "servicecheck-example-policy-v1",
+  "externalDataRole": "expression_seed_only",
+  "rawExternalRowsImported": false,
+  "hiddenRawExposed": false
+}
+

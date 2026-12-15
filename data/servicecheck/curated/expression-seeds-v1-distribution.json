@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-15T06:26:11.174Z",
+  "output": "/Users/wangxiaoxuan/Documents/实习/chanl-eval/data/servicecheck/curated/expression-seeds-v1.jsonl",
+  "count": 60,
+  "qualityRules": [
+    "recognized_core_intent",
+    "12_to_240_chars",
+    "at_least_6_cjk_chars",
+    "not_numeric_only",
+    "not_contextless_ack",
+    "semantic_bigram_similarity_below_0.78"
+  ],
+  "byIntent": {
+    "refund": 8,
+    "return": 8,
+    "exchange": 8,
+    "logistics": 8,
+    "payment": 7,
+    "product": 7,
+    "compensation": 7,
+    "handoff": 7
+  },
+  "bySource": {
+    "aerdax-reply-agent-humanize-test": 8,
+    "custom-service-ticket-zh-tw": 52
+  },
+  "otherCount": 0,
+  "numericOnlyCount": 0,
+  "duplicateCandidatesRejected": 1,
+  "maximumPairSimilarity": 0.17333333333333334
+}

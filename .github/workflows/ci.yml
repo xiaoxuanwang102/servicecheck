@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install
+      - run: pnpm --filter @chanl/scenarios-core test --runInBand
+        env:
+          CHANL_EVAL_SERVER: http://127.0.0.1:65534
+      - run: pnpm --filter @chanl/eval-server test
+      - run: pnpm --filter @chanl/scenarios-core build
+      - run: pnpm --filter @chanl/eval-server build
+      - run: pnpm --filter @chanl/eval-sdk build
+      - run: pnpm --filter @chanl/eval-dashboard build
+        env:
+          NEXT_PUBLIC_SERVICECHECK_MODE: "true"
+          NEXT_PUBLIC_CHANL_EVAL_SERVER: /api/v1
+      - name: Validate local Compose
+        run: docker compose -f docker-compose.yml config --quiet
+      - name: Validate production Compose
+        working-directory: deploy/servicecheck
+        env:
+          MONGO_PASSWORD: ci-mongodb-password-strong
+          REDIS_PASSWORD: ci-redis-password-strong
+          SERVICECHECK_SESSION_SECRET: ci-session-secret-with-at-least-32-characters
+          SERVICECHECK_CREDENTIAL_ENCRYPTION_KEY: BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ=
+          SERVICECHECK_DOMAIN: servicecheck.example.com
+          ACME_EMAIL: ci@example.com
+        run: docker compose -f compose.yml config --quiet
+      - name: Build production images
+        working-directory: deploy/servicecheck
+        env:
+          MONGO_PASSWORD: ci-mongodb-password-strong
+          REDIS_PASSWORD: ci-redis-password-strong
+          SERVICECHECK_SESSION_SECRET: ci-session-secret-with-at-least-32-characters
+          SERVICECHECK_CREDENTIAL_ENCRYPTION_KEY: BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ=
+          SERVICECHECK_DOMAIN: servicecheck.example.com
+          ACME_EMAIL: ci@example.com
+        run: docker compose -f compose.yml build server dashboard
+      # Fails when files already over the line limit grow. Counting such files is blind to this:
+      # a file going from 799 to 865 lines does not change the count.
+      - run: pnpm check:size

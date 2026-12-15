@@ -1,0 +1,35 @@
+{
+  "acceptedAt": "2026-12-07T13:27:15.000Z",
+  "formats": {
+    "json": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "evaluations": 2,
+      "publicCaseRuns": 6
+    },
+    "jsonl": {
+      "status": 200,
+      "contentType": "application/x-ndjson; charset=utf-8",
+      "lines": 10,
+      "allLinesParsed": true
+    }
+  },
+  "recordTypes": [
+    "metadata",
+    "optimization_task",
+    "evaluation",
+    "public_case_run"
+  ],
+  "privacy": {
+    "hiddenCases": "aggregate_only",
+    "nonPublicRunFound": false,
+    "bannedKeysFound": []
+  },
+  "automatedTests": {
+    "serverMain": "15 suites, 130 tests passed",
+    "serverPdf": "1 suite, 2 tests passed",
+    "serverBuild": "passed",
+    "sdkBuild": "passed",
+    "dashboardBuild": "passed"
+  }
+}

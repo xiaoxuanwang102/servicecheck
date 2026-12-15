@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-14T08:57:41.242Z",
+  "assertions": {
+    "onlyCaddyPublishesPorts": true,
+    "dependencyImagesPinned": true,
+    "applicationBaseImagePinned": true,
+    "nonRootApplicationContainers": true,
+    "requiredSecretsFailClosed": true,
+    "persistentMongoVolume": true,
+    "ephemeralRedisDocumented": true,
+    "readinessHealthcheckConfigured": true,
+    "tlsAndSecurityHeadersConfigured": true,
+    "forwardedIpOverwritten": true,
+    "uploadProxyLimitConfigured": true,
+    "logRotationConfigured": true,
+    "backupRestoreAndSmokeScriptsExecutable": true
+  },
+  "dockerRuntimeVerified": false,
+  "dockerRuntimeBlocker": "当前开发机未安装 docker 命令；镜像构建、冷启动、故障恢复与备份恢复须在目标 Linux 主机执行。"
+}

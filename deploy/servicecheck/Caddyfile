@@ -1,0 +1,40 @@
+{
+  admin 127.0.0.1:2019
+  email {$ACME_EMAIL}
+}
+
+{$SERVICECHECK_DOMAIN} {
+  encode zstd gzip
+
+  request_body {
+    max_size 3MB
+  }
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    -Server
+  }
+
+  @api path /api/* /health /health/*
+  handle @api {
+    reverse_proxy server:18005 {
+      # Replace, rather than append, client-controlled forwarding headers. Nest trusts exactly
+      # this one Caddy hop for IP-based abuse controls.
+      header_up X-Forwarded-For {remote_host}
+      header_up X-Real-IP {remote_host}
+    }
+  }
+
+  handle {
+    reverse_proxy dashboard:3000
+  }
+
+  log {
+    output stdout
+    format json
+  }
+}

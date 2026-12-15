@@ -1,0 +1,8 @@
+packages:
+  - 'packages/*'
+allowBuilds:
+  '@nestjs/core': true
+  '@scarf/scarf': false
+  mongodb-memory-server: true
+  msgpackr-extract: true
+  sharp: true

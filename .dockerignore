@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+**/dist
+**/.next
+**/.git
+**/.DS_Store
+**/*.spec.ts
+**/*.test.ts
+**/coverage
+**/.env
+**/.env.local
+**/.env.*.local
+**/*.tsbuildinfo
+data/servicecheck/sources/raw

@@ -1,0 +1,58 @@
+{
+  "verifiedAt": "2026-12-07T07:45:06.755Z",
+  "api": "http://localhost:18005/api/v1",
+  "workspaceCookie": "redacted",
+  "checks": [
+    {
+      "name": "退款政策.txt",
+      "status": 201,
+      "message": "解析成功"
+    },
+    {
+      "name": "售后政策.md",
+      "status": 201,
+      "message": "解析成功"
+    },
+    {
+      "name": "政策.pdf",
+      "status": 201,
+      "message": "解析成功"
+    },
+    {
+      "name": "扫描件.pdf",
+      "status": 400,
+      "message": "文件中没有可用的文本内容；扫描版 PDF 请先完成 OCR"
+    },
+    {
+      "name": "伪造类型.txt",
+      "status": 400,
+      "message": "文件类型与扩展名不一致，请选择真实的 TXT、Markdown 或 PDF 文件"
+    },
+    {
+      "name": "伪造扩展.pdf",
+      "status": 400,
+      "message": "文件扩展名为 PDF，但内容不是有效的 PDF 文件"
+    },
+    {
+      "name": "超大文件.txt",
+      "status": 413,
+      "message": "知识库文件不能超过 2 MB"
+    },
+    {
+      "name": "超长政策.md",
+      "status": 201,
+      "message": "解析成功"
+    },
+    {
+      "name": "创建项目并冻结知识库 v1",
+      "status": 201,
+      "projectId": "6b166402b64c1c6fde7d3c3a",
+      "knowledgeVersionId": "6b166402b64c1c6fde7d3c3d"
+    }
+  ],
+  "truncation": {
+    "originalCharCount": 55000,
+    "storedCharCount": 50000,
+    "injectedCharCount": 20000
+  }
+}

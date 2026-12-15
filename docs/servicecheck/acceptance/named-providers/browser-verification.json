@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-10T03:54:14.192Z",
+  "settingsUrl": "http://localhost:3010/settings",
+  "projectsUrl": "http://localhost:3010/projects",
+  "assertions": {
+    "fiveIndependentCredentialSlots": true,
+    "dashscopeRegionChoiceExplicit": true,
+    "officialEndpointCopyVisible": true,
+    "deepSeekModelAllowlistVisible": true,
+    "customBaseUrlAbsent": true,
+    "plaintextKeyEntered": false
+  }
+}
