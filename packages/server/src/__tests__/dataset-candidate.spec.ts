@@ -11,8 +11,8 @@ describe('ServiceCheck dataset candidate import', () => {
       expect.objectContaining({
         id: 'aerdax-reply-agent-humanize-test',
         license: 'CC BY 4.0',
-        available: true,
         localOnly: false,
+        redistributable: true,
       }),
       expect.objectContaining({
         id: 'sea-ecommerce-customer-support-sample',
@@ -20,6 +20,9 @@ describe('ServiceCheck dataset candidate import', () => {
         redistributable: false,
       }),
     ]));
+    // Raw third-party records are intentionally gitignored. A developer who downloaded the
+    // governed local source sees true; a clean public checkout and production image see false.
+    expect(sources.every((source) => typeof source.available === 'boolean')).toBe(true);
   });
 
   it('returns exactly 60 governed expression seeds, never formal truth', () => {
