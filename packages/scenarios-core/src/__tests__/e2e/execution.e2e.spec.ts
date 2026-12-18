@@ -296,7 +296,11 @@ describe('E2E: Execution Pipeline', () => {
     // Metrics should be populated
     expect(result.metrics).toBeDefined();
     expect(result.metrics!.totalTurns).toBeGreaterThan(0);
-    expect(result.metrics!.avgLatencyMs).toBeGreaterThan(0);
+    // A localhost mock can complete within the same millisecond on fast runners. The production
+    // metric is millisecond-granularity, so zero is a valid measured latency rather than missing
+    // telemetry (every agent transcript entry above still asserts latencyMs is present).
+    expect(Number.isFinite(result.metrics!.avgLatencyMs)).toBe(true);
+    expect(result.metrics!.avgLatencyMs).toBeGreaterThanOrEqual(0);
   });
 
   // ─── TEST 4: Handles missing persona gracefully ─────────────────────
