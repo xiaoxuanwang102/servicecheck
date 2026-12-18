@@ -16,15 +16,28 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install
-      - run: pnpm --filter @chanl/scenarios-core test --runInBand
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Test scorecards core
+        run: pnpm --filter @chanl/scorecards-core test --runInBand
+      - name: Build scorecards core
+        run: pnpm --filter @chanl/scorecards-core build
+      - name: Test scenarios core
+        run: pnpm --filter @chanl/scenarios-core test --runInBand
         env:
           CHANL_EVAL_SERVER: http://127.0.0.1:65534
-      - run: pnpm --filter @chanl/eval-server test
-      - run: pnpm --filter @chanl/scenarios-core build
-      - run: pnpm --filter @chanl/eval-server build
-      - run: pnpm --filter @chanl/eval-sdk build
-      - run: pnpm --filter @chanl/eval-dashboard build
+      - name: Build scenarios core
+        run: pnpm --filter @chanl/scenarios-core build
+      - name: Test server and PDF integration
+        run: pnpm --filter @chanl/eval-server test
+      - name: Build server
+        run: pnpm --filter @chanl/eval-server build
+      - name: Test SDK
+        run: pnpm --filter @chanl/eval-sdk test --runInBand
+      - name: Build SDK
+        run: pnpm --filter @chanl/eval-sdk build
+      - name: Build dashboard
+        run: pnpm --filter @chanl/eval-dashboard build
         env:
           NEXT_PUBLIC_SERVICECHECK_MODE: "true"
           NEXT_PUBLIC_CHANL_EVAL_SERVER: /api/v1
