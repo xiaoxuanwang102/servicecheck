@@ -59,6 +59,7 @@ describe('EvalClient', () => {
           'Content-Type': 'application/json',
           'X-API-Key': 'test-api-key',
         },
+        withCredentials: true,
       });
     });
 
